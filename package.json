@@ -2,15 +2,31 @@
   "name": "osn-corporate-website",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs", "test:browser": "node scripts/check-preview.mjs",
+    "test": "node --conditions react-server --test tests/*.test.mjs",
+    "test:browser": "node scripts/check-preview.mjs",
     "inbox": "node scripts/inbox.mjs"
   },
-  "dependencies": { "@aws-sdk/client-ses": "3.1181.0", "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": { "@playwright/test": "1.65.1", "@types/node": "^24", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "^5.9" }
+  "dependencies": {
+    "@aws-sdk/client-ses": "3.1181.0",
+    "aws-jwt-verify": "5.2.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  }
 }

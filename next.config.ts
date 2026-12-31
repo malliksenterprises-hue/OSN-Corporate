@@ -4,7 +4,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   distDir: process.env.OSN_CORPORATE_DIST_DIR || ".next",
   async headers() {
-    return [{
+    return [{source:"/enquiries/:path*",headers:[{key:"Cache-Control",value:"private, no-store"},{key:"X-Robots-Tag",value:"noindex, nofollow"}]}, {
       source: "/:path*",
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },

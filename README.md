@@ -20,3 +20,7 @@ Keep `OSN_CORPORATE_PUBLIC` unset for previews. Build public mode only after the
 ## Routing and rollback
 
 Use the [routing and rollback runbook](https://chatgpt.com/space/page_41d2241ea68c81918e30fccd9bf848d8). The Next.js preview keeps the intentionally paused municipality namespace closed, and returns a separate noncacheable hold response for unverified legacy URLs. Do not put the preview in front of the production programme application. Prefer a separate corporate asset origin or namespace so existing Next.js assets remain available to the legacy application. Before cutover, verify each live legacy journey and dependency, rehearse edge rollback with the captured function and distribution, and confirm the school and mail paths against their baselines.
+
+## Corporate enquiries dashboard
+
+The private dashboard is at /enquiries. Configure OSN_ADMIN_ORIGIN, OSN_ADMIN_COGNITO_DOMAIN, OSN_ADMIN_COGNITO_POOL and OSN_ADMIN_COGNITO_CLIENT for a dedicated corporate Cognito authorisation-code client with PKCE and an exact callback at /enquiries/auth/callback. Use verified individual identities and set OSN_ADMIN_MANAGERS and OSN_ADMIN_ASSIGNEES to separate comma-delimited allowlists. School sessions do not grant corporate access. Validate sign-in, denied access, logout, pagination, assignment and audited changes in an isolated preview before enabling production access.
