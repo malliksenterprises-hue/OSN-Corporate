@@ -18,8 +18,9 @@ export async function GET(request:NextRequest){
     if(typeof token!=="string")return reject();
     const manager=await verifyManager(config,token);
     if(!manager||manager.nonce!==proof.nonce)return reject();
-    const response=NextResponse.redirect(new URL("/enquiries",config.origin));
+    const response=NextResponse.redirect(new URL("/enquiries",config.origin),303);
     response.headers.set("Cache-Control","no-store");
+    response.headers.set("Referrer-Policy","no-referrer");
     setPrivateCookie(response,flowCookie,"",0);
     setPrivateCookie(response,sessionCookie,token,Math.max(0,Math.min(3600,manager.expiresAt-Math.floor(Date.now()/1000))));
     return response;

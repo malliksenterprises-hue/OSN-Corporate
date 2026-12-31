@@ -110,3 +110,12 @@
   @media(max-width:27rem){.grid-four{grid-template-columns:1fr}.actions .button{width:100%}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 }
+
+@layer layout {
+  body:has(.lead-workspace) > :is(.site-header,.site-footer){display:none}
+  .lead-nav{align-items:center;justify-content:space-between;padding-block:.8rem;margin-block:0}
+  .lead-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  .lead-workspace .page-heading{padding-block:clamp(1.5rem,5vw,3rem)}
+  .lead-workspace .page-heading h1{font-size:clamp(2rem,5vw,3.5rem)}
+  .lead-workspace .section p + p,.lead-workspace .section a + p{margin-top:1rem}
+}

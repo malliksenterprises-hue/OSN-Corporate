@@ -13,8 +13,8 @@ const titleOf=(value:unknown)=>interests.find(item=>item.id===value)?.label??"Ot
 
 export default async function Enquiries({searchParams}:{searchParams:Promise<{reference?:string;stale?:string;saved?:string;page?:string}>}){
   const auth=await currentManager();
-  const heading=<Heading label="Corporate operations" title="Enquiries" description="Review corporate enquiries, track their status and assign follow-up."/>;
-  if(!auth)return <>{heading}<div className="shell section">{adminConfig()?<Link className="button" href="/enquiries/auth/start">Sign in to corporate enquiries</Link>:<p>Corporate dashboard sign-in is unavailable.</p>}</div></>;
+  const heading=<Heading label="Corporate operations" title="Corporate leads dashboard" description="Review corporate enquiries, track their status and assign follow-up."/>;
+  if(!auth)return <div className="lead-workspace">{heading}<div className="shell section">{adminConfig()?<a className="button" href="/enquiries/auth/start">Sign in to corporate enquiries</a>:<p>Corporate dashboard sign-in is unavailable.</p>}<p><Link href="/">Back to the corporate website</Link></p></div></div>;
   const query=await searchParams;
   const reference=typeof query.reference==="string"&&/^OSN-[A-F0-9-]{12}$/.test(query.reference)?query.reference:null;
   const lead=reference?readLead(reference):null;
@@ -22,7 +22,7 @@ export default async function Enquiries({searchParams}:{searchParams:Promise<{re
   const pageValue=Number(query.page);
   const page=Number.isSafeInteger(pageValue)&&pageValue>0&&pageValue<=100000?pageValue:1;
   const rows=readLeadList(page);
-  return <>{heading}<section className="shell section split">
+  return <div className="lead-workspace"><header className="shell actions lead-nav"><Link href="/enquiries">Corporate leads</Link><Link href="/">View corporate website</Link></header>{heading}<section className="shell section split">
     <div className="stack"><h2>Recent enquiries</h2><form action="/enquiries/change" method="post"><button className="button secondary" name="action" value="sign-out">Sign out</button></form>
       {rows.length===0&&<p>No enquiries to review yet.</p>}
       {rows.slice(0,50).map(row=><Link className="card" key={asString(row.reference)} href={"/enquiries?page="+page+"&reference="+asString(row.reference)}><strong>{asString(row.reference)} · {titleOf(row.interest)}</strong><span>{labels[asString(row.status)]} · {asString(row.assignee)||"Unassigned"}</span></Link>)}
@@ -41,5 +41,5 @@ export default async function Enquiries({searchParams}:{searchParams:Promise<{re
           <button className="button">Save enquiry</button>
         </form></>:<p>{reference?"This enquiry could not be found.":"Choose an enquiry to review it."}</p>}
     </section>
-  </section></>;
+  </section></div>;
 }
