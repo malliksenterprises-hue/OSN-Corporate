@@ -1,0 +1,4 @@
+import { Heading } from "../../components/site";
+import { pageMeta } from "../../lib/meta";
+export const metadata=pageMeta("Website terms","Use of Open Skill Nepal’s corporate website and information about product concepts and enquiries.","/terms");
+export default function Terms(){return <><Heading label="Corporate website" title="Website terms" description="Information about using the Open Skill Nepal corporate website."/><section className="shell section"><div className="prose"><h2>Products and services</h2><p>Information on this website describes our work and current product concepts. An enquiry begins a conversation. Service scope, availability and delivery terms are agreed separately.</p><h2>Using the enquiry form</h2><p>Provide accurate contact information and only share information you are authorized to disclose.</p></div></section></>}

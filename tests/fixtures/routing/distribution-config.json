@@ -1,0 +1,22 @@
+{
+  "DistributionConfig": {
+    "Origins": {
+      "Items": [
+        {
+          "DomainName": "legacy-fixture.lambda-url.ap-southeast-2.on.aws",
+          "Id": "lambda-origin"
+        }
+      ]
+    },
+    "DefaultCacheBehavior": {
+      "FunctionAssociations": {
+        "Items": [
+          {
+            "EventType": "viewer-request"
+          }
+        ]
+      },
+      "TargetOriginId": "lambda-origin"
+    }
+  }
+}

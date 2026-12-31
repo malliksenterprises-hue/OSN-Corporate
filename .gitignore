@@ -1,0 +1,11 @@
+/.next/
+/.next-review/
+/node_modules/
+/.private/
+/.env*
+!/.env.example
+/next-env.d.ts
+*.tsbuildinfo
+
+/operations/routing-baseline/
+/operations/release-verification.md

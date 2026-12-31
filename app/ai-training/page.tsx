@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { EditorialPhoto } from "../../components/editorial-photo";
+import { Button, Heading, Icon } from "../../components/site";
+import { programmes } from "../../lib/content";
+import { pageMeta } from "../../lib/meta";
+export const metadata=pageMeta("Professional AI training in Nepal","Explore hands-on AI training for teachers and organizations, including customized corporate workshops and workflow training.","/ai-training");
+export default function Training(){return <><Heading label="Professional AI empowerment" title="Build practical AI skills." description="Hands-on, on-site programmes for teachers and organizational teams, with a core curriculum adapted to the people and workflows in the room."/><section className="shell section training-layout"><EditorialPhoto frame="workshop"/><div><div className="grid grid-two">{programmes.map(item=><article className="card" key={item.slug}><h2 style={{fontSize:"1.5rem"}}>{item.title}</h2><p>{item.description}</p><Link className="card-link" href={"/ai-training/"+item.slug}>View programme <span className="sr-only">{item.title}</span><Icon name="arrow"/></Link></article>)}</div><div className="prose"><h2>Customized workshops</h2><p>Request a corporate workshop or advanced session covering workflow implementation, productivity and responsible adoption.</p><Button href="/contact?interest=training">Request a training proposal</Button></div></div></section></>}
