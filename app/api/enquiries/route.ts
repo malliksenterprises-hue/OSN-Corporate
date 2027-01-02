@@ -13,7 +13,7 @@ export async function POST(request:Request){
   const allowedOrigin=process.env.OSN_CORPORATE_FORM_ORIGIN??new URL(request.url).origin;
   if(!suppliedOrigin||suppliedOrigin!==allowedOrigin)return response({error:"Open the enquiry form on the website and try again."},403);
   if(!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))return response({error:"Unsupported form request."},415);
-  if(!preview&&(!process.env.OSN_CORPORATE_DB||!deliveryConfig()))return response({error:"Enquiries are temporarily unavailable. Please try again later."},503);
+  if(!preview&&(process.env.OSN_CORPORATE_INTAKE_ENABLED!=="1"||!process.env.OSN_CORPORATE_DB||!deliveryConfig()))return response({error:"Enquiries are temporarily unavailable. Please try again later."},503);
 
   const reader=request.body?.getReader();
   if(!reader)return response({error:"Complete the enquiry form and try again."},400);
