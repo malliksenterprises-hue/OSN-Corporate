@@ -1,0 +1,19 @@
+[Unit]
+Description=Deliver queued OSN corporate notifications
+After=network-online.target
+RequiresMountsFor=/var/lib/osn-corporate
+ConditionPathIsMountPoint=/var/lib/osn-corporate
+
+[Service]
+Type=oneshot
+User=osncorp
+Group=osncorp
+WorkingDirectory=/opt/osn-corporate/current
+EnvironmentFile=/etc/osn-corporate/runtime.env
+ExecStart=/usr/local/bin/node scripts/inbox.mjs deliver
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/osn-corporate

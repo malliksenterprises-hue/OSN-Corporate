@@ -1,0 +1,22 @@
+[Unit]
+Description=OSN corporate production origin
+After=network-online.target
+RequiresMountsFor=/var/lib/osn-corporate
+ConditionPathIsMountPoint=/var/lib/osn-corporate
+
+[Service]
+User=osncorp
+Group=osncorp
+WorkingDirectory=/opt/osn-corporate/current
+EnvironmentFile=/etc/osn-corporate/runtime.env
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3071
+Restart=on-failure
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/osn-corporate
+
+[Install]
+WantedBy=multi-user.target

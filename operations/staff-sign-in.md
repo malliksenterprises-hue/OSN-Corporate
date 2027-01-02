@@ -1,0 +1,8 @@
+# Shared Super Admin sign-in
+
+Use a common staff identity provider and a separate OAuth client for Corporate, School and Future Ready. Cognito managed login can reuse its session across clients on the same sign-in domain. Each destination exchanges its own authorization code using PKCE, verifies the issuer, client, signature, and account binding, checks its own Super Admin assignment, and establishes a host-only session. Existing school users keep their current sign-in.
+
+- The named staff identity is configured separately from the shared notification mailbox. Enforce email MFA at the shared provider. Require a separately granted role and a verified immutable identity binding in each platform. A valid login to one platform does not grant a role in another.
+- Register exact HTTPS callbacks and separate client IDs. Leave OSN_ADMIN_STAFF_SSO unset in Corporate until the isolated three-client rehearsal succeeds. Enabling it permits Cognito to reuse its managed-login session. It does not bypass MFA or local authorization.
+- Add an authenticated platform switcher that navigates to fixed corporate, school, and approved Future Ready staff URLs. Destination apps initiate their own sign-in when needed. Do not transfer tokens between apps or put them in links. Keep the paused municipality archive outside the switcher.
+- Verify all three entry points, cross-platform switching, a user with one role denied at the other destinations, local session expiry, revocation and logout behavior in isolation. Keep the existing School login path available for rollback. Hold Future Ready activation until its separate admin runtime and next municipality are approved.

@@ -1,0 +1,18 @@
+[Unit]
+Description=Enforce approved retention for OSN corporate enquiries
+RequiresMountsFor=/var/lib/osn-corporate
+ConditionPathIsMountPoint=/var/lib/osn-corporate
+
+[Service]
+Type=oneshot
+User=osncorp
+Group=osncorp
+WorkingDirectory=/opt/osn-corporate/current
+EnvironmentFile=/etc/osn-corporate/runtime.env
+ExecStart=/usr/local/bin/node scripts/inbox.mjs purge
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/osn-corporate

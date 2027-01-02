@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  assetPrefix: process.env.OSN_CORPORATE_PUBLIC === "1" ? "/corporate-assets" : undefined,
   distDir: process.env.OSN_CORPORATE_DIST_DIR || ".next",
   async headers() {
     return [{source:"/enquiries/:path*",headers:[{key:"Cache-Control",value:"private, no-store"},{key:"X-Robots-Tag",value:"noindex, nofollow"}]}, {
