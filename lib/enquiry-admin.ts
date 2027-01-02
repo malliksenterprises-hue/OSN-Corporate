@@ -1,4 +1,5 @@
 import "server-only";
+import { schoolSignInConfig, usesSchoolSignIn, verifySchoolManager } from "./school-sign-in";
 import { CognitoJwtVerifier } from "aws-jwt-verify";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
@@ -15,8 +16,10 @@ export function adminConfig(){
   const clientId=process.env.OSN_ADMIN_COGNITO_CLIENT;
   const managers=identityList(process.env.OSN_ADMIN_MANAGERS);
   const assignees=identityList(process.env.OSN_ADMIN_ASSIGNEES);
+  const sharedSubject=process.env.OSN_ADMIN_STAFF_SSO==="1" ? process.env.OSN_STAFF_SUPER_ADMIN_SUB : undefined;
+  if(process.env.OSN_ADMIN_STAFF_SSO==="1"&&!sharedSubject)return null;
   if(!origin||!domain||origin.protocol!=="https:"||domain.protocol!=="https:"||origin.href!==origin.origin+"/"||domain.href!==domain.origin+"/"||!userPoolId||!clientId||!managers.size||!process.env.OSN_CORPORATE_DB)return null;
-  return {origin,domain,userPoolId,clientId,managers,assignees,callback:new URL("/enquiries/auth/callback",origin).href};
+  return {origin,domain,userPoolId,clientId,managers,assignees,sharedSubject,callback:new URL("/enquiries/auth/callback",origin).href};
 }
 type Config=NonNullable<ReturnType<typeof adminConfig>>;
 function verifierFor(config:Config){
@@ -42,11 +45,22 @@ export async function verifyManager(config:Config,token:string){
     if(verifierKey!==key||!verifier){verifier=verifierFor(config);verifierKey=key;}
     const payload=await verifier.verify(token);
     const email=typeof payload.email==="string"?payload.email.toLowerCase():"";
-    if(payload.email_verified!==true||!config.managers.has(email))return null;
+    if(payload.email_verified!==true||!config.managers.has(email)||(config.sharedSubject&&payload.sub!==config.sharedSubject))return null;
     return {email,sub:payload.sub,nonce:payload.nonce,expiresAt:payload.exp};
   }catch{return null;}
 }
+export function corporateSignInConfigured() {
+  return usesSchoolSignIn() ? schoolSignInConfig() : adminConfig();
+}
+
 export async function currentManager(){
+  if (usesSchoolSignIn()) {
+    const config = schoolSignInConfig();
+    const token = (await cookies()).get(sessionCookie)?.value;
+    if (!config || !token) return null;
+    const manager = await verifySchoolManager(config, token);
+    return manager ? { manager, config } : null;
+  }
   const config=adminConfig();
   const token=(await cookies()).get(sessionCookie)?.value;
   if(!config||!token)return null;

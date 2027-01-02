@@ -1,7 +1,21 @@
 import { NextResponse } from "next/server";
 import { adminConfig, flowCookie, makeProof, setPrivateCookie } from "../../../../lib/enquiry-admin";
 import { staffLoginPrompt } from "../../../../lib/staff-sign-in.mjs";
+import { schoolSignInConfig, usesSchoolSignIn } from "../../../../lib/school-sign-in";
+
 export async function GET(){
+  if (usesSchoolSignIn()) {
+    const config = schoolSignInConfig();
+    if (!config) return new NextResponse(null, { status:503, headers:{ "Cache-Control":"no-store" } });
+    const proof = makeProof();
+    const target = new URL("/api/auth/corporate/authorize", config.school);
+    target.search = new URLSearchParams({ state:proof.state, challenge:proof.challenge }).toString();
+    const response = NextResponse.redirect(target);
+    response.headers.set("Cache-Control","no-store");
+    response.headers.set("Referrer-Policy","no-referrer");
+    setPrivateCookie(response,flowCookie,JSON.stringify(proof),600);
+    return response;
+  }
   const config=adminConfig();
   if(!config)return new NextResponse("Corporate dashboard sign-in is unavailable.",{status:503,headers:{"Cache-Control":"no-store"}});
   const proof=makeProof();

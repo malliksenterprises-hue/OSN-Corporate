@@ -119,3 +119,8 @@
   .lead-workspace .page-heading h1{font-size:clamp(2rem,5vw,3.5rem)}
   .lead-workspace .section p + p,.lead-workspace .section a + p{margin-top:1rem}
 }
+.platform-switcher { position: relative; }
+.platform-switcher summary { min-height: 44px; padding: .55rem .8rem; border: 1px solid currentColor; border-radius: .5rem; cursor: pointer; }
+.platform-switcher nav { position: absolute; inset-inline-start: 0; top: calc(100% + .25rem); z-index: 10; min-width: 9rem; border: 1px solid #a1adc4; border-radius: .5rem; background: #fff; color: #15213c; box-shadow: 0 8px 20px #10193126; }
+.platform-switcher a { display: flex; align-items: center; min-height: 44px; padding: .4rem .8rem; }
+.platform-switcher a:hover, .platform-switcher a:focus-visible { background: #edf2fd; }

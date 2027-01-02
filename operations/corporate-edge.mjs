@@ -12,14 +12,17 @@ const originId = "osn-corporate-production";
 const readMethods = ["GET","HEAD"];
 const writeMethods = ["GET","HEAD","OPTIONS","PUT","POST","PATCH","DELETE"];
 
-export function candidateForCorporateCutover(baseline, origin, viewerFunctionArn) {
+const dashboardPaths = ["/enquiries", "/enquiries/*", corporateAssetPrefix + "/_next/static/*"];
+
+export function candidateForCorporateCutover(baseline, origin, viewerFunctionArn, {dashboardOnly = false} = {}) {
+  const selectedRoutes = dashboardOnly ? dashboardPaths : routes;
   const candidate = structuredClone(baseline);
   const current = candidate.CacheBehaviors.Items ?? [];
   if (candidate.DefaultCacheBehavior.TargetOriginId !== "lambda-origin"
     || candidate.Origins.Items.some(item=>item.Id===originId)
     || origin.Id!==originId || !origin.VpcOriginConfig?.VpcOriginId
     || !viewerFunctionArn?.endsWith(":function/osn-corporate-production-viewer")
-    || current.some(item=>routes.includes(item.PathPattern))) {
+    || current.some(item=>selectedRoutes.includes(item.PathPattern))) {
     throw new Error("Unexpected production routing baseline or corporate origin.");
   }
   const behaviorFor = path => {
@@ -33,7 +36,7 @@ export function candidateForCorporateCutover(baseline, origin, viewerFunctionArn
       Compress:true,
     };
   };
-  candidate.CacheBehaviors.Items=[...current,...routes.map(behaviorFor)];
+  candidate.CacheBehaviors.Items=[...current,...selectedRoutes.map(behaviorFor)];
   candidate.CacheBehaviors.Quantity=candidate.CacheBehaviors.Items.length;
   candidate.Origins.Items.push(origin);
   candidate.Origins.Quantity=candidate.Origins.Items.length;

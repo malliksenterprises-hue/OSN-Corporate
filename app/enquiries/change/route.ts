@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { currentManager, sessionCookie, setPrivateCookie } from "../../../lib/enquiry-admin";
 import { leadStates, updateLead } from "../../../lib/lead-workflow.mjs";
+
+import { revokeSchoolSession } from "../../../lib/school-sign-in";
 
 export async function POST(request:Request){
   const headers={"Cache-Control":"no-store","X-Robots-Tag":"noindex"};
@@ -20,6 +23,8 @@ export async function POST(request:Request){
   }
   const fields=new URLSearchParams(body+decoder.decode());
   if(fields.get("action")==="sign-out"){
+    const token=(await cookies()).get(sessionCookie)?.value;
+    if(token)await revokeSchoolSession(token);
     const response=NextResponse.redirect(new URL("/enquiries",auth.config.origin),{status:303,headers});
     setPrivateCookie(response,sessionCookie,"",0);
     return response;
