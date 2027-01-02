@@ -124,3 +124,67 @@
 .platform-switcher nav { position: absolute; inset-inline-start: 0; top: calc(100% + .25rem); z-index: 10; min-width: 9rem; border: 1px solid #a1adc4; border-radius: .5rem; background: #fff; color: #15213c; box-shadow: 0 8px 20px #10193126; }
 .platform-switcher a { display: flex; align-items: center; min-height: 44px; padding: .4rem .8rem; }
 .platform-switcher a:hover, .platform-switcher a:focus-visible { background: #edf2fd; }
+
+/* Public website art direction */
+@layer layout {
+  .hero {
+    background: radial-gradient(ellipse at 80% 0%, #1a4b56 0%, #102c40 35%, #0b192d 72%);
+  }
+  .hero-layout {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.03fr);
+    min-height: clamp(35rem, 56vw, 43rem);
+    gap: clamp(2rem,5vw,5.25rem);
+  }
+  .hero-copy { padding-block: clamp(3rem,8vw,6rem); }
+  .hero h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: clamp(3rem,6.2vw,5.5rem);
+    letter-spacing: -.065em;
+    line-height: .97;
+  }
+  .hero h1 em { display: block; margin-top: .15em; }
+  .hero-copy p { max-width: 35ch; }
+  .hero-art {
+    aspect-ratio: 1 / 1;
+    border-radius: 1.8rem;
+    border-color: #a7f4ef54;
+    box-shadow: 0 32px 65px #02091766;
+  }
+  .hero-art img { object-position: 49% center; }
+  .hero .actions { gap: .85rem; }
+  .hero .button { min-height: 52px; padding-inline: 1.2rem; }
+  .site-header .nav-cta { border-radius: 999px; padding-inline: 1.05rem; }
+  .section-head h2, .page-heading h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    letter-spacing: -.048em;
+  }
+  .section-head h2 { max-width: 21ch; }
+  .section > .grid, .section.grid { gap: clamp(.9rem,2vw,1.35rem); }
+  .card {
+    border-color: #d8e1ea;
+    box-shadow: 0 9px 30px #162a4a0b;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .pillar-card { min-height: 13rem; gap: .9rem; }
+  .pillar-card .tile { background: #e5f2f2; color: #1a5660; }
+  .tint { background: #f1f5f7; }
+  .consult { background: linear-gradient(125deg,#0c1732,#173d47); }
+  .enquiry { box-shadow: 0 10px 38px #14213e0d; }
+  .enquiry input, .enquiry select, .enquiry textarea { min-height: 46px; }
+  .enquiry input[type=checkbox] { min-height: unset; }
+  @media (max-width: 800px) {
+    .hero-layout { grid-template-columns: 1fr; min-height: 0; gap: 0; }
+    .hero-copy { padding-block: 3.2rem 1.6rem; }
+    .hero-art { margin-block: 0 2.5rem; aspect-ratio: 5/4; }
+  }
+  @media (max-width: 420px) {
+    .hero .actions { flex-direction: column; align-items: stretch; }
+    .hero .actions .button { width: 100%; }
+    .pillar-card { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+}

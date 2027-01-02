@@ -20,7 +20,7 @@ export function Brand() {
   return <Link href="/" className="brand" aria-label="Open Skill Nepal home"><span className="brand-mark"><Image src="/osn-icon.png" width={54} height={54} alt="" unoptimized/></span><span>OPEN SKILL<span className="brand-country">NEPAL</span></span></Link>;
 }
 export function Header() {
-  return <header className="site-header"><div className="shell header-inner"><Brand/><nav className="desktop-nav" aria-label="Main">{navigation.map(([title,path])=><Link key={path} href={path}>{title}</Link>)}<Link href="/contact">Contact</Link></nav><Link className="button nav-cta" href="/contact?interest=consultation">Book a consultation <Icon name="diagonal"/></Link><MobileNavigation/></div></header>;
+  return <header className="site-header"><div className="shell header-inner"><Brand/><nav className="desktop-nav" aria-label="Main">{navigation.map(([title,path])=><Link key={path} href={path}>{title}</Link>)}<Link href="/contact">Contact</Link></nav><Link className="button nav-cta" href="/contact?interest=consultation">Discuss your project <Icon name="diagonal"/></Link><MobileNavigation/></div></header>;
 }
 export function Footer() {
   return <footer className="site-footer"><div className="shell"><div className="footer-main"><div className="footer-brand"><Brand/><p>Empowering people. Transforming institutions.<br/>Building the future with AI.</p></div><nav aria-label="Footer">{navigation.map(([title,path])=><Link key={path} href={path}>{title}</Link>)}<Link href="/contact">Contact</Link></nav><div><a className="school-link" href={schoolUrl}>School platform <Icon name="diagonal"/></a></div></div><div className="footer-bottom"><span>Open Skill Nepal Pvt. Ltd.</span><div><Link href="/privacy-policy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/enquiries">Staff sign-in</Link></div></div></div></footer>;
@@ -31,8 +31,8 @@ export function Button({href,children,secondary=false}:{href:string;children:Rea
 export function Heading({label,title,description}:{label:string;title:string;description:string}) {
   return <section className="page-heading"><div className="shell"><div className="eyebrow">{label}</div><h1>{title}</h1><p>{description}</p></div></section>;
 }
-export function Consult({title="Let’s explore what could work for your organization."}:{title?:string}) {
-  return <section className="shell section"><div className="consult"><h2>{title}</h2><Button href="/contact?interest=consultation">Book a consultation</Button></div></section>;
+export function Consult({title="Tell us what your team wants to improve"}:{title?:string}) {
+  return <section className="shell section"><div className="consult"><h2>{title}</h2><Button href="/contact?interest=consultation">Discuss your project</Button></div></section>;
 }
 export function ProductStatus({status}:{status:string}) {
   return <span className="status"><span aria-hidden="true"/> {status}</span>;

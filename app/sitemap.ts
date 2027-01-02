@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl, staticPaths } from "../lib/content";
+import { isPublic } from "../lib/meta";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return staticPaths.map(path=>({url:siteUrl+path}));
+  return isPublic ? staticPaths.map(path => ({ url: new URL(path, siteUrl).href })) : [];
 }
